@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusrat Jahan Sadia — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c0: #0a0614;
+    --c1: #150c26;
+    --c2: #1e1338;
+    --c3: #2a1a4d;
+    --accent: #b388ff;
+    --accent2: #ff6bd6;
+    --accent3: #78ffd6;
+    --text: #f2ecfa;
+    --muted: #b3a3cc;
+    --border: rgba(179,136,255,0.14);
+    --glow: rgba(179,136,255,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--c0);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(179,136,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179,136,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(179,136,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,6,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(44px, 8vw, 88px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+  }
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: var(--c0);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent3); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--accent);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--glow); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    display: block;
+  }
+
+  section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+  .sec-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(30px, 5vw, 50px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin-bottom: 56px;
+    color: var(--text);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .about-text { font-size: 15px; color: var(--muted); line-height: 1.85; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    background: rgba(179,136,255,0.03);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+  }
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+  .skill-cell {
+    background: var(--c0);
+    padding: 28px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: rgba(179,136,255,0.04); }
+  .skill-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .skill-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .skill-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .skill-bar {
+    margin-top: 16px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .interests-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .interest-group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 24px;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+  }
+  .tag:hover {
+    border-color: rgba(179,136,255,0.45);
+    color: var(--accent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+  .contact-item {
+    background: var(--c0);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .contact-item:hover { background: rgba(179,136,255,0.04); }
+  .contact-platform {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    word-break: break-all;
+    letter-spacing: 0.02em;
+  }
+  .contact-item.link .contact-value { color: var(--accent); }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .edu-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding: 6px 10px;
+    border: 1px solid var(--accent);
+    white-space: nowrap;
+  }
+  .edu-degree {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .edu-school { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .edu-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .edu-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(179,136,255,0.08);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .obj-block {
+    border-left: 2px solid var(--accent);
+    padding: 0 0 0 32px;
+  }
+  .obj-text {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 700px;
+  }
+  .obj-text strong { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,6,20,0.9);
+  }
+  .footer-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .footer-note { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag   { animation: fadeUp 0.6s 0.1s both; }
+  .hero h1    { animation: fadeUp 0.6s 0.25s both; }
+  .hero-sub   { animation: fadeUp 0.6s 0.4s both; }
+  .hero-ctas  { animation: fadeUp 0.6s 0.55s both; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">NJS</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div class="hero-tag">AI Enthusiast · CSE Student · Future AI Specialist</div>
+  <h1>
+    Nusrat Jahan<br>
+    <span>Sadia</span>
+  </h1>
+  <p class="hero-sub">
+    Passionate about Artificial Intelligence and its power to shape the future.
+    Currently pursuing B.Sc. in Computer Science &amp; Engineering at Green University
+    of Bangladesh — learning step by step to build a career in AI.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#contact">Get in touch →</a>
+    <a class="btn-ghost" href="#skills">View skills</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<section id="about">
+  <div class="sec-label">01 — About</div>
+  <h2 class="sec-title">Exploring the<br>world of AI.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Nusrat Jahan Sadia</strong>, a Computer Science &amp; Engineering student
+        at <strong>Green University of Bangladesh</strong>. My core interest is
+        <strong>Artificial Intelligence</strong> — I want to understand it deeply and move
+        forward in this field.
+      </p>
+      <br>
+      <p>
+        Alongside my studies, I keep myself organized and creative using everyday productivity
+        tools, and I stay curious about how AI, cyber security, and robotics are shaping the
+        future of technology.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">AI</div>
+        <div class="stat-label">Core area of interest</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BD</div>
+        <div class="stat-label">Based in Bangladesh</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">CSE</div>
+        <div class="stat-label">Computer Science student</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity quotient</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="objective" style="padding-top:0">
+  <div class="sec-label">02 — Objective</div>
+  <h2 class="sec-title">Mission &amp;<br>Direction.</h2>
+  <div class="obj-block">
+    <p class="obj-text">
+      My objective is to build a career as an <strong>AI Specialist</strong>, working closely
+      with artificial intelligence to understand, guide, and innovate with the technology
+      rather than just use it. I want to keep learning, sharpen my skills step by step, and
+      grow into a role where I can shape how AI is applied for real, meaningful impact.
+    </p>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0">
+  <div class="sec-label">03 — Skills</div>
+  <h2 class="sec-title">Tools &amp;<br>Capabilities.</h2>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Canva</div>
+      <div class="skill-desc">Designing visuals, presentations, and creative graphics.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">📝</div>
+      <div class="skill-name">Microsoft Word</div>
+      <div class="skill-desc">Document creation, formatting, and academic writing.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Microsoft Excel</div>
+      <div class="skill-desc">Data organization, calculations, and spreadsheet management.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">📽</div>
+      <div class="skill-name">PowerPoint</div>
+      <div class="skill-desc">Building clear, engaging presentations for academic and project work.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="padding-top:0">
+  <div class="sec-label">04 — Education</div>
+  <h2 class="sec-title">Academic<br>Foundation.</h2>
+  <div class="edu-card">
+    <div class="edu-year">CURRENT</div>
+    <div>
+      <div class="edu-degree">B.Sc. Computer Science &amp; Engineering</div>
+      <div class="edu-school">Green University of Bangladesh</div>
+      <div class="edu-tags">
+        <span class="edu-tag">Artificial Intelligence</span>
+        <span class="edu-tag">Computer Science</span>
+        <span class="edu-tag">Programming Basics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interests" style="padding-top:0">
+  <div class="sec-label">05 — Interests</div>
+  <h2 class="sec-title">Passions &amp;<br>Pursuits.</h2>
+  <div class="interests-layout">
+    <div>
+      <div class="interest-group-title">// Fields of interest</div>
+      <div class="tag-list">
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Cyber Security</span>
+        <span class="tag">Robotics</span>
+      </div>
+    </div>
+    <div>
+      <div class="interest-group-title">// Off the clock</div>
+      <div class="tag-list">
+        <span class="tag">Gardening</span>
+        <span class="tag">Listening to Music</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="sec-label">06 — Contact</div>
+  <h2 class="sec-title">Let's<br>Connect.</h2>
+  <div class="contact-grid">
+    <a class="contact-item" href="mailto:261002086@student.green.ac.bd">
+      <span class="contact-platform">Email</span>
+      <span class="contact-value">261002086@student.green.ac.bd</span>
+    </a>
+    <a class="contact-item link" href="https://www.linkedin.com/in/nusrat-jahan-sadia-052b33423" target="_blank">
+      <span class="contact-platform">LinkedIn</span>
+      <span class="contact-value">nusrat-jahan-sadia ↗</span>
+    </a>
+    <a class="contact-item link" href="https://github.com/nusratsadia2023/portfolio" target="_blank">
+      <span class="contact-platform">GitHub</span>
+      <span class="contact-value">nusratsadia2023 ↗</span>
+    </a>
+    <div class="contact-item">
+      <span class="contact-platform">Location</span>
+      <span class="contact-value">Bangladesh 🇧🇩</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-name">Nusrat Jahan Sadia</div>
+  <div class="footer-note">© 2026 · All rights reserved</div>
+</footer>
+
+</body>
+</html>
